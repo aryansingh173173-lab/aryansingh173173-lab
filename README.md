@@ -48,32 +48,48 @@
 <br />
 
 <div align="center">
-  <img src="./assets/project-credits-retro-entwista.svg" width="100%" alt="Animated retro credits for all public projects" />
+  <img src="./assets/project-credits-retro-entwista.svg" width="100%" alt="Animated retro credits for all 34 projects" />
 </div>
 
 <details>
-  <summary><b>OPEN THE COMPLETE SOURCE INDEX</b></summary>
+  <summary><b>OPEN THE COMPLETE SOURCE INDEX · 34 REPOSITORIES (9 PUBLIC · 25 PRIVATE)</b></summary>
   <br />
 
-| Project | Portal |
-| :--- | :---: |
-| **OmniDEL.ai** | [Live](https://omnidel-enterprise.vercel.app) |
-| **BKS Pujoo** | [Live](https://bks-pujoo.vercel.app/site/?lang=en) · [Code](https://github.com/aryansingh173173-lab/bks-pujo) |
-| **bks-bengal** | [Live](https://bks-bengal.vercel.app) · [Code](https://github.com/aryansingh173173-lab/bks-bengal) |
-| **krl-site** | [Live](https://krl-site.vercel.app) · [Code](https://github.com/aryansingh173173-lab/krl-site) |
-| **bks-pujo-part-2** | [Code](https://github.com/aryansingh173173-lab/bks-pujo-part-2) |
-| **new-site** | [Code](https://github.com/aryansingh173173-lab/new-site) |
-| **krl-teams-redesign** | [Code](https://github.com/aryansingh173173-lab/krl-teams-redesign) |
-| **gravity-rsvp** | [Live](https://gravity-rsvp.vercel.app) · [Code](https://github.com/aryansingh173173-lab/gravity-rsvp) |
-| **krl-media-connect-redesign** | [Code](https://github.com/aryansingh173173-lab/krl-media-connect-redesign) |
-| **pravasi-krishi-bandhu-cinematic** | [Live](https://pravasi-krishi-bandhu-cinematic-tau.vercel.app) · [Code](https://github.com/aryansingh173173-lab/pravasi-krishi-bandhu-cinematic) |
-| **bks-pujo-demo** | [Live](https://bks-pujo-demo.vercel.app) · [Code](https://github.com/aryansingh173173-lab/bks-pujo-demo) |
-| **Aryan-Film-making** | [Live](https://aryan-film-making.vercel.app) · [Code](https://github.com/aryansingh173173-lab/Aryan-Film-making) |
-| **Sreenived-cv** | [Code](https://github.com/aryansingh173173-lab/Sreenived-cv) |
-| **bolt-new-repo** | [Code](https://github.com/aryansingh173173-lab/bolt-new-repo) |
-| **portfolio-website** | [Code](https://github.com/aryansingh173173-lab/portfolio-website) |
-| **aryans.github.io** | [Code](https://github.com/aryansingh173173-lab/aryans.github.io) |
-| **aryans** | [Code](https://github.com/aryansingh173173-lab/aryans) |
+| Project | What it is | Portal |
+| :--- | :--- | :---: |
+| **Bolo Voice Exam** | Voice-first exam app | [Live](https://mahacharya.vercel.app) · [Code](https://github.com/aryansingh173173-lab/bolo-voice-exam) |
+| **Viral Script Studio** | Plan, storyboard and preview vertical films with step-by-step approvals | [Live](https://viral-script-studio-lilac.vercel.app) · [Code](https://github.com/aryansingh173173-lab/viral-script-studio) |
+| **Rangmela Growth Center** | Attendee-growth dashboard, campaign & task manager with a Gemini copilot | [Live](https://rangmela-growth-center.vercel.app) · [Code](https://github.com/aryansingh173173-lab/rangmela-growth-center) |
+| **Rahul Ranwa Portfolio** | Portfolio site for filmmaker Rahul Ranwa | [Live](https://rahul-ranwa-portfolio.vercel.app) · [Code](https://github.com/aryansingh173173-lab/rahul-ranwa-portfolio) |
+| **BKS Pujo Part 2** | BKS Pujo site, part two | [Code](https://github.com/aryansingh173173-lab/bks-pujo-part-2) |
+| **Shortlist Desk** | Matches placement notices against a roll-number hotlist | [Live](https://shortlist-desk-tau.vercel.app) · 🔒 Private |
+| **OmniDEL.ai** | Enterprise website for OmniDEL.ai | [Live](https://omnidel-enterprise.vercel.app) · 🔒 Private |
+| **OmniDEL Investors** | Investor-facing site for OmniDEL.ai | [Live](https://omnidel.vercel.app) · 🔒 Private |
+| **Model Vatika** | Website build | [Live](https://sitenewsite.vercel.app) · 🔒 Private |
+| **Vishakha Bharti Portfolio** | 3D architectural portfolio: drive along a sunset cove to explore projects | [Code](https://github.com/aryansingh173173-lab/vishakha-bharti-portfolio) |
+| **KRL Launch** | Launch page for Krishi Ratna League | 🔒 Private |
+| **Krishi Ratna League** | Digital home of Krishi Ratna League Bengal | [Live](https://krl-site.vercel.app) · 🔒 Private |
+| **Aryan Filmmaking** | Cinematic portfolio for screenwriting, cinematography and production | [Live](https://aryan-film-making.vercel.app) · 🔒 Private |
+| **BKS Bengal** | Kaarigar Sammelan 2026: animated, voice-first invitation | [Live](https://bks-bengal.vercel.app) · 🔒 Private |
+| **New Site** | Visual web experiment with bold layouts and motion | 🔒 Private |
+| **BKS Pujoo** | Bilingual Durga Puja 2026 microsite | [Live](https://bks-pujoo.vercel.app/site/?lang=en) · 🔒 Private |
+| **KRL Teams Redesign** | KRL Teams redesigned in a gold and burgundy theme | 🔒 Private |
+| **Gravity RSVP** | Immersive RSVP that turns an invitation into a cinematic moment | [Live](https://gravity-rsvp.vercel.app) · 🔒 Private |
+| **KRL Media Connect** | Interactive bilingual event journal for KRL Bengal Media Connect | 🔒 Private |
+| **Pravasi Krishi Bandhu** | Warm, cinematic website for Krishi Ratna League | [Live](https://pravasi-krishi-bandhu-cinematic-tau.vercel.app) · 🔒 Private |
+| **BKS Pujo 2026** | Sponsor-facing briefing for BKS Pujo, Kolkata | [Live](https://bks-pujo-demo.vercel.app) · 🔒 Private |
+| **Sreenived CV** | Professionally typeset LaTeX CV | 🔒 Private |
+| **QSS** | TypeScript build | 🔒 Private |
+| **TotalTech** | Web build | 🔒 Private |
+| **Bolt Repo** | Rapid prototype | 🔒 Private |
+| **Bolt Sandbox** | Sandbox for rapid experiments and prototypes | 🔒 Private |
+| **Gravity Website** | Corporate website for Gravity Facility Management | [Live](https://gravity-website-five.vercel.app) · 🔒 Private |
+| **Gravity AI Studio** | AI studio build for Gravity | 🔒 Private |
+| **Gravity WP** | WordPress build for Gravity | 🔒 Private |
+| **Portfolio Website** | Early HTML portfolio experiment | [Code](https://github.com/aryansingh173173-lab/portfolio-website) |
+| **Portfolio Deploy** | Deployment of the early portfolio | 🔒 Private |
+| **aryans.github.io** | Early GitHub Pages portfolio | [Code](https://github.com/aryansingh173173-lab/aryans.github.io) |
+| **Aryans** | Early portfolio repository | 🔒 Private |
 
 </details>
 
