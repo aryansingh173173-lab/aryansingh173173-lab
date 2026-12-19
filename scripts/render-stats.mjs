@@ -8,7 +8,7 @@ if (!token) throw new Error('GITHUB_TOKEN is required');
 const query = `
   query($login: String!) {
     user(login: $login) {
-      repositories(ownerAffiliations: OWNER, isFork: false, first: 100) { totalCount nodes { name } }
+      repositories(ownerAffiliations: OWNER, first: 100) { totalCount nodes { name } }
       contributionsCollection {
         totalCommitContributions
         totalIssueContributions
@@ -40,12 +40,47 @@ if (payload.errors) throw new Error(JSON.stringify(payload.errors));
 const user = payload.data.user;
 const stats = user.contributionsCollection;
 const weeks = stats.contributionCalendar.weeks;
-const today = new Date().toISOString().slice(0, 10);
-const days = weeks.flatMap((week) => week.contributionDays).map((day) => ({ ...day }));
+const days = weeks.flatMap((week) => week.contributionDays);
+
+// Dates on the contribution calendar are in the profile owner's time zone.
+const timeZone = process.env.TIME_ZONE || 'Asia/Kolkata';
+const localDate = (value) => new Date(value).toLocaleDateString('en-CA', { timeZone });
+const today = localDate(Date.now());
+
+// Commits that AI coding tools made in your own repos on your behalf are
+// recorded under the tool's account, so GitHub never credits them to you.
+// Count them here so the card reflects the work you directed.
+const aiAccounts = new Set(
+  (process.env.AI_ACCOUNTS || 'codex,claude,claudecode-cmyk').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
+);
+const firstDay = days[0].date;
+const dayIndex = new Map(days.map((day) => [day.date, day]));
+let aiCommits = 0;
+for (const repo of user.repositories.nodes) {
+  for (let page = 1; page <= 10; page += 1) {
+    const res = await fetch(
+      `https://api.github.com/repos/${username}/${repo.name}/commits?since=${firstDay}T00:00:00Z&per_page=100&page=${page}`,
+      { headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'aryansingh173173-lab-profile-stats' } },
+    );
+    if (!res.ok) break; // empty repos answer 409
+    const list = await res.json();
+    for (const item of list) {
+      const login = item.author?.login?.toLowerCase();
+      if (!login || !aiAccounts.has(login)) continue;
+      const day = dayIndex.get(localDate(item.commit.author.date));
+      if (!day) continue;
+      day.contributionCount += 1;
+      aiCommits += 1;
+    }
+    if (list.length < 100) break;
+  }
+}
+
 const adjustedCount = new Map(days.map((day) => [day.date, day.contributionCount]));
 const throughToday = days.filter((day) => day.date <= today);
 const activeDays = throughToday.filter((day) => day.contributionCount > 0).length;
 
+// Current streak: today does not break it until the day is over.
 let cursor = throughToday.length - 1;
 if (cursor >= 0 && throughToday[cursor].date === today && throughToday[cursor].contributionCount === 0) cursor -= 1;
 let streak = 0;
@@ -53,12 +88,18 @@ while (cursor >= 0 && throughToday[cursor].contributionCount > 0) {
   streak += 1;
   cursor -= 1;
 }
+let longestStreak = 0;
+let run = 0;
+for (const day of throughToday) {
+  run = day.contributionCount > 0 ? run + 1 : 0;
+  longestStreak = Math.max(longestStreak, run);
+}
 
-const total = stats.contributionCalendar.totalContributions;
-const commits = stats.totalCommitContributions;
+const total = stats.contributionCalendar.totalContributions + aiCommits;
 const level = Math.floor(total / 10) + 1;
 const progress = total % 10;
-const repoCount = user.repositories.nodes.filter((repo) => repo.name !== username).length;
+const repoCount = user.repositories.totalCount;
+const dayLabel = (n) => `${n} DAY${n === 1 ? '' : 'S'}`;
 const maxCount = Math.max(1, ...days.map((day) => day.contributionCount));
 const colors = ['#72A4CA', '#F3ECC0', '#F9C82D', '#FA9220', '#FC5012'];
 const levelFor = (count) => count === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((count / maxCount) * 4)));
@@ -111,8 +152,8 @@ const activitySvg = `<svg width="1200" height="475" viewBox="0 0 1200 475" fill=
   <rect class="xp-bar" x="300" y="76" width="${Math.max(18, Math.round(832 * progress / 10))}" height="18" rx="9" fill="url(#xp)"/>
   <text x="1132" y="67" text-anchor="end" fill="#0D0D11" font-family="Arial Black, Arial, sans-serif" font-size="10" font-weight="900">${progress}/10 XP TO NEXT LEVEL</text>
   ${metric(52, total, 'CONTRIBUTIONS / YEAR', '#FC5012')}
-  ${metric(306, commits, 'PUBLIC COMMITS / YEAR', '#FC5012')}
-  ${metric(560, `${streak} DAY${streak === 1 ? '' : 'S'}`, 'CURRENT STREAK', '#FC5012')}
+  ${metric(306, dayLabel(streak), 'CURRENT STREAK', '#FC5012')}
+  ${metric(560, dayLabel(longestStreak), 'LONGEST STREAK', '#FC5012')}
   ${metric(814, activeDays, 'ACTIVE DAYS / YEAR', '#FC5012')}
   <g transform="translate(1068 126)">
     <rect x="7" y="7" width="80" height="106" fill="#0D0D11" opacity=".3"/>
@@ -122,7 +163,7 @@ const activitySvg = `<svg width="1200" height="475" viewBox="0 0 1200 475" fill=
   </g>
   <text x="52" y="279" fill="#F3ECC0" stroke="#0D0D11" stroke-width="1" paint-order="stroke" font-family="Arial Black, Arial, sans-serif" font-size="13" font-weight="900" letter-spacing="2">CONTRIBUTION MAP · LAST 52 WEEKS</text>
   <g>${cells}</g>
-  <text x="52" y="447" fill="#0D0D11" font-family="Arial Black, Arial, sans-serif" font-size="10" font-weight="900">SNAPSHOT FROM GITHUB ACTIVITY</text>
+  <text x="52" y="447" fill="#0D0D11" font-family="Arial Black, Arial, sans-serif" font-size="10" font-weight="900">SNAPSHOT FROM GITHUB ACTIVITY · PUBLIC + PRIVATE</text>
   <text x="1148" y="447" text-anchor="end" fill="#0D0D11" font-family="Arial Black, Arial, sans-serif" font-size="10" font-weight="900">LAST CHECKPOINT: ${escapeXml(today)} <tspan class="cursor" fill="#FC5012">●</tspan></text>
   <rect width="1200" height="475" fill="transparent" filter="url(#grain)" opacity=".2"/>
 </svg>`;
@@ -195,4 +236,4 @@ await Promise.all([
   writeFile('assets/activity-retro-entwista.svg', activitySvg, 'utf8'),
   writeFile('assets/snake-retro-entwista.svg', snakeSvg, 'utf8'),
 ]);
-console.log(`Rendered retro activity and snake art for ${username}: ${total} contributions, level ${level}.`);
+console.log(`Rendered retro activity and snake art for ${username}: ${total} contributions (${aiCommits} via AI tools), ${activeDays} active days, streak ${streak}/${longestStreak}, ${repoCount} projects.`);
