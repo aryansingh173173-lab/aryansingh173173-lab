@@ -18,7 +18,9 @@ jobs:
           node-version: 22
       - name: Render current GitHub activity
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Personal token sees private contributions; falls back to the
+          # built-in token (public only) if the secret is missing.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           USERNAME: aryansingh173173-lab
         run: node scripts/render-stats.mjs
       - name: Publish changed artwork

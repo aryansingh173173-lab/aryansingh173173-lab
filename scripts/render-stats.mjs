@@ -8,7 +8,7 @@ if (!token) throw new Error('GITHUB_TOKEN is required');
 const query = `
   query($login: String!) {
     user(login: $login) {
-      repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100) { nodes { name } }
+      repositories(ownerAffiliations: OWNER, isFork: false, first: 100) { totalCount nodes { name } }
       contributionsCollection {
         totalCommitContributions
         totalIssueContributions
@@ -42,8 +42,6 @@ const stats = user.contributionsCollection;
 const weeks = stats.contributionCalendar.weeks;
 const today = new Date().toISOString().slice(0, 10);
 const days = weeks.flatMap((week) => week.contributionDays).map((day) => ({ ...day }));
-const todayCell = days.find((day) => day.date === today);
-if (todayCell) todayCell.contributionCount += 1; // Account for the commit that publishes this snapshot.
 const adjustedCount = new Map(days.map((day) => [day.date, day.contributionCount]));
 const throughToday = days.filter((day) => day.date <= today);
 const activeDays = throughToday.filter((day) => day.contributionCount > 0).length;
@@ -56,8 +54,8 @@ while (cursor >= 0 && throughToday[cursor].contributionCount > 0) {
   cursor -= 1;
 }
 
-const total = stats.contributionCalendar.totalContributions + 1;
-const commits = stats.totalCommitContributions + 1;
+const total = stats.contributionCalendar.totalContributions;
+const commits = stats.totalCommitContributions;
 const level = Math.floor(total / 10) + 1;
 const progress = total % 10;
 const repoCount = user.repositories.nodes.filter((repo) => repo.name !== username).length;
@@ -91,7 +89,7 @@ const metric = (x, value, label, color) => `
 
 const activitySvg = `<svg width="1200" height="475" viewBox="0 0 1200 475" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Aryan Singh's GitHub activity arcade</title>
-  <desc id="desc">Live public contribution statistics and a one-year contribution grid rendered from GitHub data.</desc>
+  <desc id="desc">Live contribution statistics and a one-year contribution grid rendered from GitHub data.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="475"><stop stop-color="#4E8DC0"/><stop offset="1" stop-color="#68A1C9"/></linearGradient>
     <linearGradient id="xp" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#F9C82D"/><stop offset="0.72" stop-color="#FC5012"/><stop offset="1" stop-color="#F9C82D"/></linearGradient>
@@ -112,9 +110,9 @@ const activitySvg = `<svg width="1200" height="475" viewBox="0 0 1200 475" fill=
   <rect x="300" y="76" width="832" height="18" rx="9" fill="#F3ECC0"/>
   <rect class="xp-bar" x="300" y="76" width="${Math.max(18, Math.round(832 * progress / 10))}" height="18" rx="9" fill="url(#xp)"/>
   <text x="1132" y="67" text-anchor="end" fill="#0D0D11" font-family="Arial Black, Arial, sans-serif" font-size="10" font-weight="900">${progress}/10 XP TO NEXT LEVEL</text>
-  ${metric(52, total, 'PUBLIC CONTRIBUTIONS', '#FC5012')}
+  ${metric(52, total, 'CONTRIBUTIONS / YEAR', '#FC5012')}
   ${metric(306, commits, 'PUBLIC COMMITS / YEAR', '#FC5012')}
-  ${metric(560, `${streak} DAYS`, 'CURRENT STREAK', '#FC5012')}
+  ${metric(560, `${streak} DAY${streak === 1 ? '' : 'S'}`, 'CURRENT STREAK', '#FC5012')}
   ${metric(814, activeDays, 'ACTIVE DAYS / YEAR', '#FC5012')}
   <g transform="translate(1068 126)">
     <rect x="7" y="7" width="80" height="106" fill="#0D0D11" opacity=".3"/>
@@ -124,7 +122,7 @@ const activitySvg = `<svg width="1200" height="475" viewBox="0 0 1200 475" fill=
   </g>
   <text x="52" y="279" fill="#F3ECC0" stroke="#0D0D11" stroke-width="1" paint-order="stroke" font-family="Arial Black, Arial, sans-serif" font-size="13" font-weight="900" letter-spacing="2">CONTRIBUTION MAP · LAST 52 WEEKS</text>
   <g>${cells}</g>
-  <text x="52" y="447" fill="#0D0D11" font-family="Arial Black, Arial, sans-serif" font-size="10" font-weight="900">SNAPSHOT FROM GITHUB PUBLIC ACTIVITY</text>
+  <text x="52" y="447" fill="#0D0D11" font-family="Arial Black, Arial, sans-serif" font-size="10" font-weight="900">SNAPSHOT FROM GITHUB ACTIVITY</text>
   <text x="1148" y="447" text-anchor="end" fill="#0D0D11" font-family="Arial Black, Arial, sans-serif" font-size="10" font-weight="900">LAST CHECKPOINT: ${escapeXml(today)} <tspan class="cursor" fill="#FC5012">●</tspan></text>
   <rect width="1200" height="475" fill="transparent" filter="url(#grain)" opacity=".2"/>
 </svg>`;
@@ -163,7 +161,7 @@ const body = Array.from({ length: 12 }, (_, index) => {
 
 const snakeSvg = `<svg width="1200" height="330" viewBox="0 0 1200 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Contribution run in snake mode</title>
-  <desc id="desc">An animated neon yellow snake travels through Aryan Singh's one-year public contribution map.</desc>
+  <desc id="desc">An animated neon yellow snake travels through Aryan Singh's one-year contribution map.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="330"><stop stop-color="#F3ECC0"/><stop offset="1" stop-color="#F9C82D"/></linearGradient>
     <linearGradient id="snakeLine" x1="118" y1="0" x2="970" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#FC5012" stop-opacity=".35"/><stop offset=".5" stop-color="#FC5012"/><stop offset="1" stop-color="#4E8DC0"/></linearGradient>
