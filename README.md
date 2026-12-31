@@ -48,16 +48,21 @@
 <br />
 
 <div align="center">
-  <img src="./assets/project-credits-retro-entwista.svg" width="100%" alt="Animated retro credits for all 34 projects" />
+  <img src="./assets/project-credits-retro-entwista.svg" width="100%" alt="Animated retro credits for all 39 projects" />
 </div>
 
 <details>
-  <summary><b>OPEN THE COMPLETE SOURCE INDEX · 34 REPOSITORIES (9 PUBLIC · 25 PRIVATE)</b></summary>
+  <summary><b>OPEN THE COMPLETE SOURCE INDEX · 39 REPOSITORIES (10 PUBLIC · 29 PRIVATE)</b></summary>
   <br />
 
 | Project | What it is | Portal |
 | :--- | :--- | :---: |
+| **Mahacharya for Parents** | Site for parents about the Mahacharya voice app and boarding programme, in English and Hindi | 🔒 Private |
+| **Countersign** | An invoice checker that shows its work: product take-home prototype | [Live](https://aryansingh173173-lab.github.io/countersign/prototype/) · [Code](https://github.com/aryansingh173173-lab/countersign) |
+| **Night Market 3D** | 3D social stealth game for 3 to 8 friends, played in the browser | [Live](https://night-market-3d.vercel.app) · 🔒 Private |
+| **Night Market** | 3D social stealth game with solo play against bots | [Live](https://night-market-liard-pi.vercel.app) · 🔒 Private |
 | **Bolo Voice Exam** | Voice-first exam app | [Live](https://mahacharya.vercel.app) · [Code](https://github.com/aryansingh173173-lab/bolo-voice-exam) |
+| **OmniDEL Website** | Static website build for OmniDEL.ai | 🔒 Private |
 | **Viral Script Studio** | Plan, storyboard and preview vertical films with step-by-step approvals | [Live](https://viral-script-studio-lilac.vercel.app) · [Code](https://github.com/aryansingh173173-lab/viral-script-studio) |
 | **Rangmela Growth Center** | Attendee-growth dashboard, campaign & task manager with a Gemini copilot | [Live](https://rangmela-growth-center.vercel.app) · [Code](https://github.com/aryansingh173173-lab/rangmela-growth-center) |
 | **Rahul Ranwa Portfolio** | Portfolio site for filmmaker Rahul Ranwa | [Live](https://rahul-ranwa-portfolio.vercel.app) · [Code](https://github.com/aryansingh173173-lab/rahul-ranwa-portfolio) |
